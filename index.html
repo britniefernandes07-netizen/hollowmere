@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Last Lantern of Hollowmere</title>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="gl"></div>
+<div class="lb t"></div><div class="lb b"></div>
+<div id="subtitle" class="hide"></div>
+
+<div id="loading" class="ov"><div><div class="lt"><i></i><svg viewBox="0 0 70 110"><circle cx="35" cy="8" r="6" fill="none" stroke="#c9a660" stroke-width="3"/><path d="M14 30 L35 14 L56 30Z" fill="#2a2018" stroke="#c9a660" stroke-width="2"/><rect x="18" y="30" width="34" height="50" fill="rgba(255,200,110,.85)" stroke="#2a2018" stroke-width="4"/><path d="M35 30V80M18 55H52" stroke="#2a2018" stroke-width="2.5"/><path d="M14 80H56L50 92H20Z" fill="#2a2018"/></svg></div><h2>Hollowmere</h2><div id="ldTxt">Carving the stone…</div><div id="ldBar"><b></b></div></div></div>
+
+<div id="menu" class="ov hide">
+  <div class="eyebrow">A dark fantasy mystery</div>
+  <h1>The Last Lantern of<b>Hollowmere</b></h1>
+  <p class="tag">A town that built a thousand lanterns — and still could not keep the dark outside.</p>
+  <div class="mbtns">
+    <button class="mb pri" id="mStart">Start <small>a new story, from the beginning</small></button>
+    <button class="mb" id="mCont" hidden>Continue <small id="mContS"></small></button>
+    <button class="mb" id="mRule">Rulebook <small>the map, the people, how to play</small></button>
+    <button class="mb" id="mSet">Settings <small>sound, picture, controls</small></button>
+    <button class="mb" id="mExit">Exit</button>
+  </div>
+  <div class="foot">Chapter I playable · headphones recommended</div>
+</div>
+<div id="farewell" class="ov hide"><div>The lanterns will wait for you.<br><button class="sbtn" id="fwBack" style="margin-top:20px">Return</button></div></div>
+
+<div id="intro" class="ov hide"><video id="vid" playsinline preload="none"></video><button id="skip">SKIP ›</button></div>
+<div id="card" class="ov hide"><div><div class="k" id="cardK">CHAPTER I</div><h2 id="cardT">The Broken Lighthouse</h2><p id="cardS">Hollowmere · the first night</p></div></div>
+
+<div id="hud" class="ov hide">
+  <div id="obj"><div class="k" id="objK">Chapter I · The Broken Lighthouse</div><div class="t" id="objT"></div><ul id="objL"></ul><div class="rule"></div></div>
+  <div id="compass"><div class="line"></div><div class="tape" id="tape"></div></div>
+  <div id="icons">
+    <button class="ic" id="bMap" aria-label="Map (M)"><svg viewBox="0 0 56 66"><use href="#arch"/><g transform="translate(28 34)" fill="none" stroke="#e8c06a" stroke-width="2"><path d="M-14 -11 l9 -4 l10 4 l9 -4 v24 l-9 4 l-10 -4 l-9 4z"/><path d="M-5 -15 v24 M5 -11 v24"/><path d="M0 -2 l2 -6 l2 6 l-2 6z" fill="#e8c06a" transform="translate(6 2) scale(.7)"/></g></svg><span>MAP</span></button>
+    <button class="ic" id="bBag" aria-label="Satchel (I)"><svg viewBox="0 0 56 66"><use href="#arch"/><g transform="translate(28 35)" fill="none" stroke="#e8c06a" stroke-width="2"><path d="M-13 -6 h26 l-2 18 h-22z"/><path d="M-8 -6 c0 -9 16 -9 16 0"/><path d="M-13 -2 h26"/><rect x="-3" y="-3" width="6" height="7" fill="#e8c06a"/></g></svg><span>SATCHEL</span></button>
+    <button class="ic" id="bBook" aria-label="Rulebook (B)"><svg viewBox="0 0 56 66"><use href="#arch"/><g transform="translate(28 34)" fill="none" stroke="#e8c06a" stroke-width="2"><path d="M-13 -13 h22 a4 4 0 0 1 4 4 v22 h-22 a4 4 0 0 1 -4 -4z"/><path d="M-13 9 a4 4 0 0 0 4 4"/><path d="M-6 -2 q5 -5 10 0 q-5 5 -10 0z"/><circle cx="-1" cy="-2" r="1.6" fill="#e8c06a"/></g></svg><span>RULES</span></button>
+    <button class="ic" id="bPause" aria-label="Pause (Esc)"><svg viewBox="0 0 56 66"><use href="#arch"/><g transform="translate(28 35)" fill="#e8c06a"><path d="M-9 -12 l3 -5 l3 5 v20 h-6z"/><path d="M3 -12 l3 -5 l3 5 v20 h-6z"/></g></svg><span>PAUSE</span></button>
+  </div>
+  <canvas id="mini" width="460" height="460"></canvas>
+  <div id="keys"></div>
+  <div id="hint"><b>WASD</b> move · <b>Shift</b> run · <b>drag</b> look · <b>E</b> interact · <b>Q</b> ask Wick · <b>M</b> map · <b>I</b> satchel · <b>B</b> rulebook</div>
+  <div id="prompt" class="hide"><b>E</b><span id="promptT"></span></div>
+  <div id="wickLine" class="hide"></div>
+  <div id="toast" class="hide"></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2228"/><stop offset="1" stop-color="#0e0b0e"/></linearGradient><symbol id="arch" viewBox="0 0 56 66"><path d="M4 64 V26 Q4 8 28 2 Q52 8 52 26 V64Z" fill="url(#ag)" stroke="#6a5530" stroke-width="2"/><path d="M9 60 V27 Q9 12 28 7 Q47 12 47 27 V60Z" fill="none" stroke="#b89a62" stroke-width="1" opacity=".7"/><circle cx="28" cy="2.5" r="2.2" fill="#b89a62"/></symbol></defs></svg>
+
+<div id="dialog" class="ov hide"><div class="panel"><div class="face" id="dFace"><img id="dImg" alt=""></div><div class="bub" id="dBub"><span class="who" id="dWho"></span><span id="dText"></span><span class="nx">CLICK ▸</span></div></div></div>
+
+<div id="mapView" class="ov hide"><canvas id="mapC"></canvas>
+  <div class="side"><h3>Hollowmere</h3><p class="sub">Seven lanterns once kept the dark at bay. Drag to look around, scroll to zoom.</p><ol id="lanternList"></ol></div>
+  <div class="zoom"><button class="sbtn" id="mzTown">The Town</button><button class="sbtn" id="mzKing">The Kingdom</button><button class="sbtn" id="mzMe">Find Isolde</button></div>
+  <button class="close" id="mapX" aria-label="Close map">×</button>
+</div>
+<div id="satchel" class="ov panelov hide"><div class="box"><button class="close" id="bagX">×</button><h2>Isolde’s Satchel</h2><p class="sub">Everything she carries. Click an item to look closer.</p><div class="items" id="items"></div><div id="itemDesc">—</div></div></div>
+<div id="pause" class="ov panelov hide"><div class="box" style="width:min(460px,94vw)"><h2>Paused</h2><p class="sub" id="pauseSub"></p><div class="pm">
+  <button class="mb pri" id="pResume">Resume</button><button class="mb" id="pMap">Map</button><button class="mb" id="pBook">Rulebook</button><button class="mb" id="pCh">Chapters</button><button class="mb" id="pSet">Settings</button><button class="mb" id="pSave">Save game</button><button class="mb" id="pMenu">Main menu</button></div></div></div>
+<div id="chapters" class="ov panelov hide"><div class="box"><button class="close" id="chX">×</button><h2>The Seven Lanterns</h2><p class="sub">Each chapter lights one lantern — and unlocks one key.</p><div class="chs" id="chGrid"></div></div></div>
+<div id="settings" class="ov panelov hide"><div class="box" style="width:min(560px,94vw)"><button class="close" id="setX">×</button><h2>Settings</h2><p class="sub">Saved on this device.</p>
+  <label class="srow">Music<input type="range" id="sMus" min="0" max="100"></label>
+  <label class="srow">Sound effects<input type="range" id="sSfx" min="0" max="100"></label>
+  <label class="srow">Camera sensitivity<input type="range" id="sSens" min="20" max="200"></label>
+  <label class="srow">Picture quality<select id="sQ"><option value="2">High</option><option value="1">Balanced</option><option value="0">Low (faster)</option></select></label>
+  <label class="srow">Rain<select id="sRain"><option value="1">On</option><option value="0">Off</option></select></label>
+  <p class="sub" style="margin-top:14px">Picture quality changes apply after reloading the page.</p></div></div>
+<div id="letter" class="ov hide"><div class="pg" id="letterPg"></div></div>
+<div id="puzzle" class="ov hide"><div><h3>The Great Lamp</h3><p>Three rings of brass are turned against each other. Click a ring to turn it. Align the Watcher’s Eye on all three, beneath the golden mark.</p><svg id="pzSvg" viewBox="-230 -230 460 460"></svg><div style="display:flex;gap:10px;justify-content:center"><button class="sbtn" id="pzHint">Ask Wick</button><button class="sbtn" id="pzLeave">Step back</button></div><p id="pzHintT"></p></div></div>
+<div id="complete" class="ov hide"><div><div class="eyebrow">Chapter I complete</div><h2>The First Lantern burns</h2><svg class="key" viewBox="0 0 60 80"><circle cx="30" cy="18" r="13" fill="none" stroke="#f0c86a" stroke-width="5"/><circle cx="30" cy="18" r="5" fill="#f0c86a"/><path d="M30 31 V74 M30 58 h12 M30 68 h9" stroke="#f0c86a" stroke-width="5" fill="none"/></svg><p>Isolde lit the Broken Lighthouse and found the first of seven lantern keys. Far across the Sunless Sea, another light answered.</p><div class="row"><button class="mb pri" id="cExplore" style="width:240px">Keep exploring</button><button class="mb" id="cChap" style="width:200px">Chapters</button><button class="mb" id="cMenu" style="width:200px">Main menu</button></div></div></div>
+<div id="rulebook" class="ov hide"><div class="book" id="book"></div><button class="close" id="rbX" aria-label="Close rulebook" style="z-index:9">×</button></div>
+<div id="fade" class="ov hide"></div>
+<div id="touch"><div id="joy"><i></i></div><button class="tb" id="tE" style="right:30px;bottom:120px">E</button><button class="tb" id="tQ" style="right:120px;bottom:40px">Q</button><button class="tb" id="tRun" style="right:30px;bottom:30px;font-size:14px">RUN</button></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
